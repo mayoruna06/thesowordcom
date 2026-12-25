@@ -354,3 +354,14 @@ nav a:hover, nav a.active { color: var(--accent) !important; }
 @media (max-width: 359px) {
   .hero-actions { grid-template-columns: minmax(0, 1fr); }
 }
+/* Narrow screens: brand and search on the first row, main navigation on the second. */
+@media (max-width: 900px) {
+  html { scroll-padding-top: 112px; }
+  .site-header { grid-template-columns: auto minmax(0, 1fr) !important; gap: 4px 12px; }
+  .site-header nav { gap: clamp(12px, 4.6vw, 28px); min-width: 0; padding-bottom: 4px; scrollbar-width: none; }
+  .site-header nav::-webkit-scrollbar { display: none; }
+  .site-header nav a { flex: 0 0 auto; padding: 9px 0; white-space: nowrap; }
+  .site-header .header-right { justify-self: stretch; justify-content: flex-end; }
+  .site-header .header-right .search-wrap { flex: 0 1 180px; width: auto; min-width: 0; }
+  .site-header .header-right .search-wrap input { width: 100% !important; min-width: 0; }
+}
