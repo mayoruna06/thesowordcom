@@ -34,7 +34,7 @@ const lastDate = (updatedAt ?? publishedAt).toLocaleDateString('zh-TW', { year: 
 <BaseLayout
   title={title}
   description={summary}
-  ogImage={cover ? `/images/og/${work.id}.jpg` : undefined}
+  ogImage={`${base}og/work-${work.id}.jpg`}
 >
   <Header slot="header" />
   <Footer slot="footer" />

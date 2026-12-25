@@ -3,6 +3,7 @@ import BaseLayout from './BaseLayout.astro';
 import Footer from '@components/Footer.astro';
 import '../styles/typography.css';
 import type { CollectionEntry } from 'astro:content';
+import { excerpt } from '../excerpt';
 import { ADMIN_URL } from '../site.config';
 import { ALL_AVATARS, TONES } from '../avatars';
 
@@ -19,13 +20,21 @@ interface Props {
 const { work, chapter, chapters, prev, next } = Astro.props;
 const { title, publishedAt, updatedAt } = chapter.data;
 
+// 有內容警告的作品不把內文帶到搜尋結果與社群預覽
+const plainDescription = `《${work.data.title}》${title}`;
+const description = work.data.contentWarning.length
+  ? plainDescription
+  : excerpt(chapter.body ?? '') || plainDescription;
+
 const sorted = [...chapters].sort((a, b) => a.data.chapter - b.data.chapter);
 const pos = sorted.findIndex(c => c.id === chapter.id) + 1;
 ---
 
 <BaseLayout
   title={`${title} — ${work.data.title}`}
-  description={`《${work.data.title}》${title}`}
+  description={description}
+  ogImage={`${base}og/work-${work.id}.jpg`}
+  ogType="article"
 >
   <Footer slot="footer" />
 

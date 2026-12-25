@@ -52,6 +52,10 @@ jobs:
         working-directory: soword
         run: pnpm run test:security
 
+      - name: Check share image rendering
+        working-directory: soword
+        run: pnpm run test:og
+
       - name: Build site
         working-directory: soword
         run: pnpm run build
@@ -64,6 +68,8 @@ jobs:
           cp index.html resume.pdf 履歷編輯器.HTML _site/
           cp -r dist/soword _site/soword
           cp dist/soword/404.html _site/404.html || true
+          # 搜尋引擎只讀網域根目錄的 robots.txt
+          cp dist/soword/robots.txt _site/robots.txt
           touch _site/.nojekyll
           echo thesoword.com > _site/CNAME
 

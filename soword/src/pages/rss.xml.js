@@ -2,7 +2,10 @@ import rss from '@astrojs/rss';
 import { getCollection } from 'astro:content';
 
 export async function GET(context) {
-  const chapters = await getCollection('chapters');
+  // 草稿作品沒有公開頁面，不能列進 RSS
+  const works = await getCollection('works', ({ data }) => data.status !== 'draft');
+  const published = new Set(works.map(work => work.id));
+  const chapters = await getCollection('chapters', ({ data }) => published.has(data.work));
 
   return rss({
     title: '小書樓',
