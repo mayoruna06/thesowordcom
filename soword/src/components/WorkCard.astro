@@ -160,7 +160,8 @@ const badgeLabel = isNew ? 'NEW' : status === 'ongoing' ? '連載中' : status =
   }
 </style>
 
-<script data-read-bookmark-init>
+<script>
+  // 不要在 <script> 加自訂屬性：Astro 會改成原樣輸出，TypeScript 語法會在瀏覽器報錯。
   const markReadWorks = () => {
     let loggedIn = false;
     try { loggedIn = Boolean(localStorage.getItem('soword-member')); } catch {}

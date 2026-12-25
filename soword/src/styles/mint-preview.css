@@ -195,6 +195,7 @@ nav a:hover, nav a.active { color: var(--accent) !important; }
 /* Read-progress bookmark on work cards */
 .cover-wrap { overflow: visible !important; }
 .read-bookmark { position: absolute; z-index: 4; top: 12px; left: 12px; width: 54px; height: 54px; object-fit: cover; border-radius: 14px; opacity: .88; mix-blend-mode: multiply; filter: saturate(.78); box-shadow: 0 5px 12px rgba(29,125,111,.14); }
+.novel-card:not(.is-read) .read-bookmark { display: none; }
 .novel-card.is-read .read-bookmark { display: block; }
 @media (max-width: 480px) { .read-bookmark { width: 44px; height: 44px; top: 8px; left: 8px; } }
 /* Read bookmark as an external paper tag, separated from status badges. */
@@ -340,4 +341,16 @@ nav a:hover, nav a.active { color: var(--accent) !important; }
   .pinned-label { font-size: 11px !important; }
   .pinned-title { font-size: 13px !important; }
   .pinned-arrow { margin-left: auto; font-size: 12px !important; }
+}
+/* Keep the one-line hero title and both action cards inside narrow screens. */
+@media (max-width: 640px) {
+  .home-hero h1 { font-size: clamp(16px, calc((100vw - 48px) / 14.8), 32px) !important; }
+  .hero-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 480px) {
+  .hero-action-card { padding: 10px 8px; gap: 6px; }
+  .hero-action-art { width: 36px; height: 36px; flex-basis: 36px; }
+}
+@media (max-width: 359px) {
+  .hero-actions { grid-template-columns: minmax(0, 1fr); }
 }
