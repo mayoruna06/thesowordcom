@@ -253,7 +253,7 @@ nav a:hover, nav a.active { color: var(--accent) !important; }
 .hero-primary .hero-action-arrow { display: grid; width: 20px; height: 20px; border: 1px solid currentColor; border-radius: 50%; }
 /* Bamboo and lantern accents belong to the content-side whitespace, not the hero */
 .home-content { position: relative; }
-.home-content::before, .home-content::after { content: ""; position: absolute; top: 24px; width: 540px; height: 980px; background: url("/soword/images/hero-bamboo-lantern-edge.png") center / 100% 100% no-repeat; opacity: .88; mix-blend-mode: multiply; pointer-events: none; z-index: 0; }
+.home-content::before, .home-content::after { content: ""; position: absolute; top: 24px; width: 540px; height: 980px; background: url("/soword/images/hero-bamboo-lantern-edge-1024.webp") center / 100% 100% no-repeat; opacity: .88; mix-blend-mode: multiply; pointer-events: none; z-index: 0; }
 .home-content::before { left: -500px; transform: scaleX(-1) rotate(-3deg); }
 .home-content::after { right: -500px; transform: rotate(3deg); opacity: .78; }
 .home-content > * { position: relative; z-index: 1; }
